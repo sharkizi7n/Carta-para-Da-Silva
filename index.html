@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170d18">
+<title>Às 3:42 — Uma carta para Mariana</title>
+<style>
+:root{--bg:#120b14;--paper:#fff8f0;--ink:#49343d;--rose:#d88b9b;--gold:#d8b98a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:#f9edf0;background:radial-gradient(ellipse at 50% 0%,#482338 0%,#211321 42%,#100b13 100%);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:53px 53px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.heart{position:fixed;bottom:-40px;color:#e8a5b2;opacity:0;pointer-events:none;animation:float 10s linear infinite}
+@keyframes float{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.35}85%{opacity:.2}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+header{min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:70px 22px 55px}
+.hero{max-width:760px}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:#e4b7bf;font:11px Arial,sans-serif}
+h1{font-size:clamp(3rem,9vw,6.5rem);font-weight:normal;line-height:.98;margin:25px 0 18px;color:#fff3ed}
+h1 em{color:#e6a6b3;font-weight:normal}
+.subtitle{font-size:clamp(1rem,2.5vw,1.25rem);color:#e9d5d9;line-height:1.7}
+.time{margin:34px auto 25px;color:#e9b8c1;font-size:1.1rem;letter-spacing:.12em}
+button,.file-label{border:1px solid #d89aaa;background:transparent;color:#fff1f3;padding:13px 22px;border-radius:999px;font:13px Arial,sans-serif;letter-spacing:.08em;cursor:pointer;transition:.25s}
+button:hover,.file-label:hover{background:#d88b9b;color:#24131c;transform:translateY(-2px)}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.music-panel{margin:0 auto 35px;max-width:650px;padding:18px 20px;border:1px solid #684252;border-radius:18px;background:#211520b8;display:flex;align-items:center;gap:15px;flex-wrap:wrap;justify-content:center}
+.music-panel small{display:block;color:#d5b8c0;font:11px Arial,sans-serif;letter-spacing:.08em;margin-bottom:7px}
+.music-info{flex:1;min-width:180px;text-align:left}
+#trackName{font-size:14px;color:#fff0f2}
+.file-label{display:inline-block;padding:10px 15px;font-size:11px}
+input[type=file]{display:none}
+main{padding:0 18px 90px}
+.letter-wrap{max-width:850px;margin:0 auto;position:relative}
+.letter{background:var(--paper);color:var(--ink);padding:clamp(28px,6vw,68px);border-radius:4px;box-shadow:0 25px 80px #0008;position:relative}
+.letter:before{content:"";position:absolute;inset:12px;border:1px solid #d9bfc0;pointer-events:none}
+.letter-top{text-align:center;color:#a66d7b;letter-spacing:.2em;font:10px Arial,sans-serif;text-transform:uppercase;margin-bottom:34px}
+.salutation{font-size:1.55rem;color:#8d5364;margin-bottom:25px}
+#letterText{white-space:pre-wrap;font-size:clamp(1rem,2.2vw,1.12rem);line-height:1.95;letter-spacing:.005em}
+.signature{margin-top:38px;text-align:right;font-size:1.15rem;color:#8d5364;font-style:italic}
+.seal{text-align:center;margin:30px 0 0;color:#b87887;font-size:24px}
+footer{text-align:center;padding:0 20px 50px;color:#c9aeb7;font-size:13px;line-height:1.8}
+.hidden{display:none}
+@media(max-width:520px){.music-panel{align-items:stretch}.music-info{text-align:center;flex-basis:100%}.letter{padding:32px 25px}.letter:before{inset:8px}}
+</style>
+</head>
+<body>
+<div class="heart" style="left:8%;animation-delay:0s">♡</div><div class="heart" style="left:25%;animation-delay:3s;font-size:22px">♥</div><div class="heart" style="left:72%;animation-delay:1.5s;font-size:18px">♡</div><div class="heart" style="left:91%;animation-delay:5s">♥</div>
+<header>
+ <div class="hero">
+  <div class="eyebrow">Uma carta escrita quando o mundo dormia</div>
+  <h1>Às <em>3:42</em><br>da manhã</h1>
+  <p class="subtitle">Tem sentimentos que passam o dia em silêncio,<br>mas encontram coragem quando a noite chega.</p>
+  <div class="time">02 DE DEZEMBRO · 2026</div>
+  <div class="actions"><button onclick="document.getElementById('carta').scrollIntoView({behavior:'smooth'})">Ler minha carta ↓</button></div>
+ </div>
+</header>
+<section class="music-panel" aria-label="Música de fundo">
+ <div class="music-info"><small>TRILHA SONORA DESTA CARTA · PLAYLIST</small><div id="trackName">Um dia te levo comigo</div></div>
+ <button id="playBtn" type="button">▶ Tocar</button>
+ <button id="nextBtn" type="button">Próxima ♡</button>
+ <div id="playlist" style="flex-basis:100%;display:grid;gap:7px;text-align:left"></div>
+ <audio id="audio" preload="metadata"></audio>
+</section>
+<main id="carta">
+ <div class="letter-wrap">
+  <article class="letter">
+   <div class="letter-top">Para Mariana · Com verdade</div>
+   <div class="salutation">Mariana,</div>
+   <div id="letterText">Agora são 3.42 da manhã, eu acordei com um sentimento enorme, com a sensação que preciso escrever tudo que to sentido. Que noite foi a noite anterior, a verdade e que eu não queria te perder pela a 2° vez, eu não queria deixar você escapar novamente, eu queria ficar e te mostrar que tem gente que muda, tem gente que melhora e que tem coisas que Deus afasta, faz amadurecer e num futuro próximo une os 2 de volta, você acredita em coincidência? Porque oque aconteceu com vc foi bizarro... 1 dia antes de tudo sobre você acontecer teve o bglh da carta e quando aconteceu igualmente a carta pqp, eu fiquei assim como? E mariana você nunca saiu de uma oração minha desde o dia que terminamos, eu sempre citava você e mesmo com raiva as vezes eu pedia pelo seu bem e quando você reapareceu na minha vida eu sempre perguntava a Deus o porque disso tudo e pedia um sinal, e toda vida que eu pedia um sinal algo aconteceu com muita intensidade, toda vida que eu pedir pra ele acalmar meu coração ele tirou td angústia e quando eu tentei fugir e pontar um ponto final ele não deixou, e cara se fosse só 1x blz, mais eu tentei mais de 5 coisa de diferente e nada deu certo, e eu tentei com todas minhas forças porque so eu e Deus sabe oque eu passei por conta de você... Mariana você conhece uma frase que eu falo direto, seja verdadeira o tempo todo, e melhor a dor da verdade do que a dor da mentira, porque depois da primeira mentira todo o resto virá dúvida e desconfiança. Eu tava olhando aqui e agora faltam 11 dias para acabar o ano letivo, eu não vou os 11 bem provavelmente, o curso eu so vou até essa semana, então e claro que eu to com medo e não queria fazer nada sobre você, eu so queria aproveitar e ficar ao seu lado, mas pra que ficar ao lado de uma pessoa que se contenta com qualquer braço, que ainda escolhe mentir do que falar a verdade, que prefere botar os sentimentos dos outros acima do dela, e sabe oque e o mais engraçado de tudo? Você falou muita merda sobre mim, você espalhou diversas merdas, você inventou diversas merda, você falou pra diversas pessoas e sabe oque eu fiz???? Eu calei a merda da boca e diz FAZ PARTE, eu vi gente falando que eu tinha crise de ansiedade e aceitei, e sabe porque uma pessoa que sempre rebateu tudo aceitou isso? Porque eu não tava aguentado a porra da dor que eu tava levando na vida, e que eu sabia e tinha a certeza que se eu começasse a falar as coisas você ia começar com crise de ansiedade e eu sairia mais ainda como errado, e uma vez que teve a briga com Zé Berto algm da família dele falou que ele so era assim porque teve muita revolta na vida dele quando era pequeno, mas não, uma pessoa so faz o mal se ela for ruim, se ela não tiver amor dentro de sim, porque mariana não e possível o tanto de desgraça que eu passei nessa vida, eu perdir meu vô de forma revoltante e covarde, eu ja passei por 2 cirugia de emergência, botaram uma arma na cabeça de cada famíliar meu e levaram tudo que minha família construiu por toda vida, eu vi o meu primeiro amor morrer em um acidente e krlh eu sempre me pergunto de tanta dificuldade na vida, e mesmo depois de tudo isso eu ainda escolho ser bom eu sempre tento ver o lado bom das coisas, e eu to cansado disso porque ainda tem você, que mesmo depois de tudo que me causou meu sonho e minha felicidade e te ver bem, e que eu seja tua leveza e que possamos ficar junto, e mesmo que eu não tenha certeza eu queria tentar nesses 11 dias porque se fosse pra ser séria... ja que o fim do ano letivo vai ser o fim se terminamos colegas só que enquanto eu acredito que amar e apostar e aceita que as vezes perdemos ou se decepcionamos com a pessoa que tantos amamos, porque amar uma pessoa e um mar de sentimento, amar não e, e nunca vai ser fácil porque são 2 pessoas diferentes tentando se encaixar uma na vida da outra, eu poderia entrar nos meus erros e reconhecê-los, mas ai penso pra qual intuito msm? Porque a única coisa que você fez desde que voltou foi me acusar de algo que eu fiz, e coisas que você mesmo sabe que nunca aconteceram, e td vida que eu tentei falar oque você fez eu fui cortado e tu percebeu a diferença quando ambos falam sobre? 1 de nos tirou aprendizado porque tentou superar a outra se baseia nos sentimentos que os outros falaram pra ela, porque ela preferiu tomar outro rumo, e agora idealiza que o amor e fácil e que eu so soube de jogar pra baixo, e desde que você vlt você disse que não sabe se amar por minha culpa, mas porque? Eu sempre elogie cada traço seu, eu sempre admirei cada traço seu, eu sempre falei que todo mundo te achava bonita, eu sempre te ajudei com seus sentimentos, eu sempre te ajudei com suas amizades quando você me pedia, eu te ajudei quando você chegou chorando dps da raynara deixar tdm entrar e vc não, eu sempre falei que você era gostosa e eu poderia ficar o dia td falando, mas principalmente eu sempre tava la quando você precisasse, não importava a hora, o minuto, o lugar ou qualquer outra desgraça, quando você falava eu preciso de você ou quero conversar eu sempre tava la, e de forma literal eu sempre tava do seu lado. E quando você foi embora e chegava as coisas que você tava falando eu ficava sem acreditar, porque você nunca contava a parte boa que eu fiz, so me massacrava como se eu fosse a pior pessoa do mundo, como se eu fosse uma pessoa ruim, e por muito tempo eu entrei em reflexão sobre oque você dizia, e por um momento eu acreditei que eu era uma pessoa ruim, mas pessoas ruins não se preocupam e muito menos choram da forma que eu tava chorando... Eu Gabriel Lopes costumo ser bem sincero com oque eu to sentido, eu falei oque tinha pra falar, eu fiz oque eu tinha que fazer, você sabe oque sinto, penso e quero e mesmo assim prefere negar um sentimento que ta gritando pra ser solto, e ai entra a palavra que não vou citar porque um dia você vai entender. Eu falei que não conseguia escrever né? Mas engraçado que acordei do nada com sentimento de botar tudo que eu tava sentido, engraçado que não para de acontecer "coincidência", eu ate leria pra saber tudo que eu escrevi, mas vou confiar cegamente no meu coração, e uma coisa que o Vojvoda disse que eu sempre vou levar sobre esse nosso último capítulo e que ele disse não pro fortaleza, mais de 1x, mas quando ele percebeu ele ja tava num avião vindo pra Fortaleza, porque tem certas atitudes que se tomam com coração, que quando ele pensou ele disse não, mas quando não pensou disse sim, ele não se acovardou, ele botou toda a história dele de 3 anos a risca, se perdesse o acesso mancharia a história dele, ele veio subiu e emocionou tds que acreditaram nele... Ele também disse que voltou porque sentiu que o fortaleza precisava dele, e ele precisava do fortaleza... e foi exatamente oque aconteceu no dia do abraço, eu tentei fugir dessa história o tempo todo, e quando me deparei tava correndo q nem maluco atras de carro e tentado de proteger a todo custo, mesmo sabendo que você tava com outro e que tudo aquilo era sobre ele.
+
+Enfim não sei com que cara vou ficar quando te ver, porque não queria demonstrar essa fraqueza que escrevi. Sei também que depois de tudo que eu falei, muita coisa vai mudar por parte dos 2, mas e isso... eu sinto que não le devo mais nada, eu sempre fui sincero e agora mas do que nunca eu não le devo mais nada, tudo que eu dia em pendência com você eu ajeitei, e a aquela sensação de dever cumprido... agora vou dormir porque daqui a pouco vou acordar, e fds vou mandar esse texto agora mesmo e não quero julgamentos so to falando oque to sentido a muito tempo mas não conseguia falar. Fui...</div>
+   <div class="signature">Com tudo que ainda existe em mim,<br>Gabriel Lopes Mendes</div>
+   <div class="seal">♡</div>
+  </article>
+ </div>
+</main>
+
+<section class="memory-section" id="ultima-surpresa">
+ <div class="memory-intro">
+  <div class="eyebrow">Uma última lembrança</div>
+  <h2>Tem coisas que o tempo<br><em>não apaga.</em></h2>
+  <p>Guardei mais um pedacinho da nossa história aqui.</p>
+ </div>
+ <button class="memory-box" id="memoryBox" type="button" aria-label="Abrir a caixa de lembranças">
+  <span class="box-lid">♡</span>
+  <span class="box-body"><span class="box-heart">♥</span><span class="box-caption">Abrir nosso baú</span></span>
+ </button>
+ <div class="memory-reveal" id="memoryReveal" aria-live="polite">
+  <div class="photo-stack">
+   <img src="fotos/lembranca-1.jpg" alt="Lembrança especial juntos 1">
+   <img src="fotos/lembranca-2.jpg" alt="Lembrança especial juntos 2">
+   <img src="fotos/lembranca-extra-1.jpg" alt="Lembrança especial juntos 3">
+   <img src="fotos/lembranca-extra-2.jpg" alt="Lembrança especial juntos 4">
+   <img src="fotos/lembranca-extra-3.jpg" alt="Lembrança especial juntos 5">
+   <img src="fotos/lembranca-extra-4.jpg" alt="Lembrança especial juntos 6">
+   <img src="fotos/lembranca-extra-5.jpg" alt="Lembrança especial juntos 7">
+   <img src="fotos/lembranca-extra-6.jpg" alt="Lembrança especial juntos 8">
+  </div>
+  <div class="floating-hearts" id="floatingHearts"></div>
+  <p class="memory-phrase" id="memoryPhrase">Te amar foi minha maior aposta, e eu perdi essa aposta.</p>
+ </div>
+</section>
+<style>
+.memory-section{max-width:850px;margin:85px auto 10px;text-align:center;padding:20px 12px 65px;position:relative}
+.memory-intro h2{font-size:clamp(2.1rem,6vw,3.8rem);font-weight:normal;line-height:1.05;margin:18px 0;color:#fff0f2}
+.memory-intro h2 em{color:#e6a6b3}
+.memory-intro p{color:#d9c1ca;font-size:1rem;line-height:1.7}
+.memory-box{display:block;border:0;background:none;padding:0;margin:38px auto 20px;width:190px;height:155px;position:relative;cursor:pointer;transition:transform .3s}
+.memory-box:hover{background:none;transform:translateY(-5px) scale(1.03)}
+.box-body{position:absolute;left:12px;right:12px;bottom:0;height:100px;background:linear-gradient(145deg,#a65c76,#6e304d);border:2px solid #e6a6b3;border-radius:8px 8px 14px 14px;box-shadow:0 15px 35px #0007;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.box-body:before{content:"";position:absolute;left:0;right:0;top:16px;height:13px;background:#e8b2bd;opacity:.8}
+.box-heart{font-size:27px;color:#fff0f2;margin-top:12px}
+.box-caption{font:11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff0f2}
+.box-lid{position:absolute;z-index:2;left:3px;right:3px;top:27px;height:28px;border:2px solid #f0c2ca;border-radius:6px;background:linear-gradient(90deg,#8c4561,#c57b91,#8c4561);color:#ffe8ed;font-size:18px;line-height:24px;box-shadow:0 6px 12px #0005;transition:transform .65s cubic-bezier(.2,.8,.2,1),top .65s}
+.memory-box.open .box-lid{transform:translateY(-58px) rotate(-9deg);top:0}
+.memory-reveal{display:none;position:relative;margin:38px auto 0;max-width:700px}
+.memory-reveal.show{display:block;animation:revealIn .8s ease both}
+@keyframes revealIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.photo-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:center;align-items:center;gap:18px;max-width:680px;margin:0 auto}
+.photo-stack img{width:100%;min-width:0;aspect-ratio:4/5;object-fit:cover;border:9px solid #fff8f0;border-bottom-width:25px;box-shadow:0 16px 40px #0008;border-radius:3px;transform:rotate(-2deg)}
+.photo-stack img:nth-child(even){transform:rotate(2deg);margin-top:18px}
+.memory-phrase{opacity:0;transform:translateY(12px);transition:opacity 1s ease,transform 1s ease;margin:38px auto 0;max-width:600px;color:#ffe7ec;font-size:clamp(1.35rem,4vw,2rem);line-height:1.5;font-style:italic}
+.memory-phrase.visible{opacity:1;transform:translateY(0)}
+.floating-hearts{position:absolute;inset:-20px 0 0;pointer-events:none;overflow:visible}
+.floating-hearts span{position:absolute;bottom:0;color:#f0a7b8;font-size:20px;animation:heartBurst 3.5s ease-out forwards;text-shadow:0 2px 12px #f08da9}
+@keyframes heartBurst{0%{opacity:0;transform:translate(0,20px) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(var(--drift),-240px) rotate(25deg) scale(1.4)}}
+@media(max-width:520px){.photo-stack{gap:12px}.photo-stack img{border-width:6px;border-bottom-width:18px}.memory-box{margin-top:28px}}
+</style>
+<script>
+(function(){
+ const box=document.getElementById('memoryBox');
+ const reveal=document.getElementById('memoryReveal');
+ const phrase=document.getElementById('memoryPhrase');
+ const hearts=document.getElementById('floatingHearts');
+ if(!box||!reveal)return;
+ box.addEventListener('click',()=>{
+  if(box.classList.contains('open'))return;
+  box.classList.add('open');
+  window.setTimeout(()=>{
+   reveal.classList.add('show');
+   for(let i=0;i<24;i++){
+    const heart=document.createElement('span');
+    heart.textContent=i%3===0?'♡':'♥';
+    heart.style.left=(4+Math.random()*92)+'%';
+    heart.style.bottom=(Math.random()*15)+'px';
+    heart.style.setProperty('--drift',((Math.random()-.5)*170)+'px');
+    heart.style.animationDelay=(Math.random()*.8)+'s';
+    hearts.appendChild(heart);
+   }
+   window.setTimeout(()=>phrase.classList.add('visible'),2600);
+  },650);
+ });
+})();
+</script>
+
+<footer>Algumas palavras só conseguem nascer quando tudo fica em silêncio.<br>Esta carta foi escrita com o coração aberto.</footer>
+<script>
+const audio=document.getElementById('audio'),play=document.getElementById('playBtn'),next=document.getElementById('nextBtn'),name=document.getElementById('trackName'),list=document.getElementById('playlist');
+const tracks=[
+ {name:'Um dia te levo comigo',src:'musicas/01%20-%20Um%20dia%20te%20levo%20comigo.m4a'},
+ {name:'Maluca',src:'musicas/02%20-%20Maluca.m4a'},
+ {name:'De love',src:'musicas/03%20-%20De%20love.m4a'},
+ {name:'Aliança',src:'musicas/04%20-%20Aliança.m4a'}
+];
+let index=0;
+function loadTrack(i,autoplay=false){index=(i+tracks.length)%tracks.length;audio.src=tracks[index].src;name.textContent=tracks[index].name;audio.load();[...list.children].forEach((el,j)=>{el.style.color=j===index?'#f0bdc8':'#d9c4cb';el.style.borderColor=j===index?'#d88b9b':'#684252';});if(autoplay)audio.play().then(()=>play.textContent='Ⅱ Pausar').catch(()=>{});}
+tracks.forEach((track,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'. '+track.name;b.style.cssText='text-align:left;padding:9px 13px;border-radius:10px;font:12px Arial,sans-serif';b.addEventListener('click',()=>loadTrack(i,true));list.appendChild(b);});
+loadTrack(0);
+play.addEventListener('click',()=>{if(audio.paused){audio.play().then(()=>play.textContent='Ⅱ Pausar').catch(()=>{});}else{audio.pause();play.textContent='▶ Tocar';}});
+next.addEventListener('click',()=>loadTrack(index+1,true));
+audio.addEventListener('ended',()=>loadTrack(index+1,true));
+</script>
+</body>
+</html>
